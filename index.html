@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cireng Kuah Keju | Official</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #ff5722;
+    --secondary: #ff9800;
+    --dark: #1f1f1f;
+    --gray: #777;
+    --light: #f9f9f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+/* NAVBAR */
+nav {
+    background: white;
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    height: 44px;
+}
+
+.brand span {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--dark);
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO */
+header {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    color: white;
+    padding: 130px 20px;
+    text-align: center;
+}
+
+.hero-logo {
+    height: 110px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,.25));
+}
+
+header h1 {
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 18px;
+    opacity: .95;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap: 50px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 22px;
+}
+
+.about p {
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+/* PRODUK */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 55px rgba(0,0,0,.12);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.content {
+    padding: 26px;
+    text-align: center;
+}
+
+.content h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.harga {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #25D366;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #1ebd5a;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer p {
+    margin-bottom: 8px;
+    opacity: .9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav {
+        padding: 14px 24px;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+
+    header h1 {
+        font-size: 38px;
+    }
+
+    .hero-logo {
+        height: 90px;
+    }
+}
+</style>
+
+<script>
+function pesan(nama, harga, idInput) {
+    const qty = document.getElementById(idInput).value;
+    if (!qty || qty <= 0) {
+        alert("Masukkan jumlah pesanan");
+        return;
+    }
+
+    const total = harga * qty;
+
+    const text =
+        "Halo Cireng Kuah Keju 👋\n\n" +
+        "Saya ingin pesan:\n" +
+        "Produk: " + nama + "\n" +
+        "Jumlah: " + qty + " porsi\n" +
+        "Total: Rp" + total.toLocaleString("id-ID") +
+        "\n\nTerima kasih 🙏";
+
+    window.open(
+        "https://wa.me/6289656244857?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+}
+</script>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <img src="e" alt="Logo Cireng Kuah Keju">
+        <span>Cireng Kuah Keju</span>
+    </div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#produk">Menu</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<header>
+    <img src="e" alt="Logo Cireng Kuah Keju" class="hero-logo">
+    <h1>Cireng Kuah Keju</h1>
+    <p>Cemilan Hangat • Gurih • Mantap</p>
+</header>
+
+<section class="container" id="tentang">
+    <div class="section-title">
+        <h2>Tentang Kami</h2>
+        <p>Kenapa pelanggan memilih kami?</p>
+    </div>
+
+    <div class="about">
+        <img src="f" alt="Cireng Kuah Keju">
+        <div>
+            <p><strong>Cireng Kuah Keju</strong> menghadirkan cireng hangat dengan kuah keju gurih dan topping premium.</p>
+            <p>Bahan pilihan, higienis, dan selalu fresh setiap hari.</p>
+            <p>Pesan mudah melalui WhatsApp, cepat & praktis.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="produk">
+    <div class="section-title">
+        <h2>Menu Kami</h2>
+        <p>Pesan langsung via WhatsApp</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <img src="b" alt="Original">
+            <div class="content">
+                <h3>Cireng Kuah Keju Original</h3>
+                <div class="harga">Rp12.000</div>
+                <input type="number" id="p1" placeholder="Jumlah porsi">
+                <button onclick="pesan('Cireng Kuah Keju Original',12000,'p1')">Pesan Sekarang</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="c" alt="Chili Oil">
+            <div class="content">
+                <h3>Cireng Chili Oil</h3>
+                <div class="harga">Rp12.000</div>
+                <input type="number" id="p2" placeholder="Jumlah porsi">
+                <button onclick="pesan('Cireng Chili Oil',12000,'p2')">Pesan Sekarang</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="d" alt="Mozarella">
+            <div class="content">
+                <h3>Cireng berbagai varian</h3>
+                <div class="harga">Rp12.000</div>
+                <input type="number" id="p3" placeholder="Jumlah porsi">
+                <button onclick="pesan('Cireng Keju Mozarella',12000,'p3')">Pesan Sekarang</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="kontak">
+    <p>📱 WhatsApp: 0896-5624-4857</p>
+    <p>📸 Instagram: @cirengkuahke  ju</p>
+    <p>© 2026 Cireng Kuah Keju</p>
+</footer>
+
+</body>
+</html>
